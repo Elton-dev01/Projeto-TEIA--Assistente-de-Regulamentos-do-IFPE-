@@ -17,6 +17,10 @@ Um chat para quem precisa consultar o edital de ingresso 2027.1, calcular a rend
 | Operação | [Diagnóstico de latência e alertas](observabilidade/ARQUITETURA.md) · [Checklist de monitoramento](observabilidade/CHECKLIST.md) |
 | Qualidade | [Testes](tests/) · [Workflow de validação](.github/workflows/validar.yml) |
 
+[![Prévia do chat TEIA: consulta ao edital e cálculo de renda](docs/portfolio/teia-demonstracao.jpg)](docs/demonstracao.mp4)
+
+*Quadro extraído da demonstração de 34 segundos já versionada, com dados de exemplo. Clique para ver a gravação completa.*
+
 ## Minha atuação
 
 Sou estudante de ADS com formação técnica em Telecomunicações. Neste projeto, trabalhei na evolução de um protótipo de consulta a documentos para um assistente conversacional. Minha experiência com redes me levou a investigar o tempo de resposta. **Quando o candidato espera pela resposta, quanto tempo ele passa na fila e quanto tempo o modelo leva para processar a pergunta?**
