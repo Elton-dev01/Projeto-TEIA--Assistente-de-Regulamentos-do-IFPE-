@@ -6,6 +6,17 @@ Um chat para quem precisa consultar o edital de ingresso 2027.1, calcular a rend
 
 [Ver demonstração de 34 segundos](docs/demonstracao.mp4) · [Explorar a arquitetura](GUIA-TECNICO.md#arquitetura-e-decisões) · [Executar localmente](GUIA-TECNICO.md#executar-o-agente) · [Ver os testes](tests/)
 
+**Python · FastAPI · Ollama · RAG · Prometheus · Grafana · OpenTelemetry**
+
+## Evidências técnicas
+
+| Tema | Como avaliar |
+| --- | --- |
+| API e agente | [Código da API](app/agente.py) · [Regras do agente](src/agente.py) |
+| Precisão de respostas estruturadas | [Regressão do Anexo A](tests/test_anexo_a.py) · [Caso ADS abaixo](#uma-falha-que-mudou-a-arquitetura) |
+| Operação | [Diagnóstico de latência e alertas](observabilidade/ARQUITETURA.md) · [Checklist de monitoramento](observabilidade/CHECKLIST.md) |
+| Qualidade | [Testes](tests/) · [Workflow de validação](.github/workflows/validar.yml) |
+
 ## Minha atuação
 
 Sou estudante de ADS com formação técnica em Telecomunicações. Neste projeto, trabalhei na evolução de um protótipo de consulta a documentos para um assistente conversacional. Minha experiência com redes me levou a investigar o tempo de resposta. **Quando o candidato espera pela resposta, quanto tempo ele passa na fila e quanto tempo o modelo leva para processar a pergunta?**
@@ -62,7 +73,7 @@ Para perguntas sobre o texto do edital, o agente combina busca por palavras e bu
 
 Em um [ensaio local documentado](observabilidade/ARQUITETURA.md), simulei três usuários virtuais com k6. As 18 verificações passaram e o percentil 95 do tempo por iteração foi de **16,64 segundos**, incluindo o envio de telemetria. A amostra foi pequena e não estabelece a capacidade de atendimento em produção.
 
-Os rastros permitem acompanhar uma requisição entre os serviços. Os contadores do Zabbix medem o tráfego total da interface de rede, que também inclui outros processos da máquina.
+A fila permanece em memória e requer um único processo da API no modo descrito: reiniciar esse processo descarta as tarefas e sessões. A disponibilidade do worker e do Ollama também condiciona a resposta. Os rastros permitem acompanhar uma requisição entre os serviços. Os contadores do Zabbix medem o tráfego total da interface de rede, que também inclui outros processos da máquina.
 
 ## Como executar e validar
 
