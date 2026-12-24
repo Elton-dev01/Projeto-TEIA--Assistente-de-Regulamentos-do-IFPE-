@@ -1,6 +1,8 @@
-# TEIA | Assistente de ingresso do IFPE
+# Assistente de Regulamentos do IFPE
 
 **[Elton Santos](https://github.com/Elton-dev01) · Análise e Desenvolvimento de Sistemas · IFPE Campus Paulista**
+
+Projeto acadêmico desenvolvido na disciplina **Tópicos Especiais em Inteligência Artificial (TEIA)** do IFPE.
 
 Um chat para quem precisa consultar o edital de ingresso 2027.1, calcular a renda familiar por pessoa ou preparar um pedido de esclarecimento. O candidato pode conferir as fontes, revisar o texto e salvar um rascunho. O sistema não envia o pedido à comissão.
 
